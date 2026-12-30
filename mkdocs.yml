@@ -1,0 +1,22 @@
+site_name: Kipas dari Kampus
+site_url: https://hendrieepis.github.io/esp32-kipas-dari-kampus/
+site_description: Tutorial bertanya dan memerintah kipas di rumah lewat Telegram, memakai ESP32-C6, AI, dan server Google Apps Script
+repo_url: https://github.com/hendrieepis/esp32-kipas-dari-kampus
+edit_uri: ""
+theme:
+  name: readthedocs
+  locale: id
+  highlightjs: true
+  navigation_depth: 3
+extra_css: [gaya.css]
+markdown_extensions: [admonition, attr_list, md_in_html]
+validation:
+  anchors: warn
+nav:
+  - Kenapa perlu: index.md
+  - Yang disiapkan: persiapan.md
+  - Langkah demi langkah: langkah.md
+  - Cara kerjanya: cara-kerja.md
+  - Tantangan: tantangan.md
+  - Kalau ada masalah: masalah.md
+  - Catatan: catatan.md

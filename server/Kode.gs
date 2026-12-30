@@ -135,6 +135,7 @@ function rapikan(j) {
 
 // Kirim satu pesan ke bot kalian dulu, baru jalankan ini.
 function lihatPengirim() {
+  console.log("Token ini milik bot @" + telegram("getMe", {}).username);
   const daftar = telegram("getUpdates", { allowed_updates: ["message"] });
   if (!daftar.length) console.log("Belum ada pesan. Kirim satu pesan ke bot kalian, lalu jalankan lagi.");
   for (const { message: m } of daftar) if (m && m.from) console.log(m.from.first_name + ": " + m.from.id);

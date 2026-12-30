@@ -10,6 +10,7 @@ const fetch = (url, o) => {
   if (rusak === "lempar") throw new Error("Address unavailable: " + url);
   if (rusak) return jadi(409, { ok: false });
   if (url.endsWith("/sendMessage")) { terkirim.push(p); return jadi(200, { ok: true, result: {} }); }
+  if (url.endsWith("/getMe")) return jadi(200, { ok: true, result: { username: "uji_bot" } });
   antre = antre.filter((u) => u.update_id >= (p.offset || 0));
   return jadi(200, { ok: true, result: antre });
 };
@@ -23,7 +24,7 @@ const cek = (nama, dapat, harap) => { assert.deepEqual(dapat, harap, nama); cons
 const KOSONG = { kosong: true }, NYALA = { kipas: "nyala", menit: 60 };
 
 pesan("halo"); cek("pemilik belum diisi", minta(), { galat: "pemilik" });
-g.ctx.lihatPengirim(); cek("lihatPengirim", g.log.at(-1), "Uji: 111");
+g.ctx.lihatPengirim(); cek("lihatPengirim", g.log.slice(-2), ["Token ini milik bot @uji_bot", "Uji: 111"]);
 g.sifat.ID_PEMILIK = "111";
 cek("pesan pemilik", minta(), NYALA);
 cek("tidak dijalankan dua kali", minta(), KOSONG);

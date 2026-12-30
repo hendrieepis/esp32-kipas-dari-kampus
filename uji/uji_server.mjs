@@ -24,7 +24,7 @@ const cek = (nama, dapat, harap) => { assert.deepEqual(dapat, harap, nama); cons
 const KOSONG = { kosong: true }, NYALA = { kipas: "nyala", menit: 60 };
 
 pesan("halo"); cek("pemilik belum diisi", minta(), { galat: "pemilik" });
-g.ctx.lihatPengirim(); cek("lihatPengirim", g.log.slice(-2), ["Token ini milik bot @uji_bot", "Uji: 111"]);
+g.ctx.lihatPengirim(); cek("lihatPengirim", [g.log.at(-3), g.log.at(-1)], ["Token ini milik bot @uji_bot", "Uji: 111"]);
 g.sifat.ID_PEMILIK = "111";
 cek("pesan pemilik", minta(), NYALA);
 cek("tidak dijalankan dua kali", minta(), KOSONG);

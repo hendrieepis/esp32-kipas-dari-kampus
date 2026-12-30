@@ -133,11 +133,12 @@ function rapikan(j) {
 
 // ---- Dijalankan dari editor ----
 
-// Kirim satu pesan ke bot kalian dulu, baru jalankan ini.
+// Jalankan ini, lalu langsung kirim satu pesan ke bot kalian. Ditunggu 20 detik.
 function lihatPengirim() {
   console.log("Token ini milik bot @" + telegram("getMe", {}).username);
-  const daftar = telegram("getUpdates", { allowed_updates: ["message"] });
-  if (!daftar.length) console.log("Belum ada pesan. Kirim satu pesan ke bot kalian, lalu jalankan lagi.");
+  console.log("Menunggu. Kirim satu pesan ke bot itu sekarang.");
+  const daftar = telegram("getUpdates", { timeout: LAMA_TUNGGU, allowed_updates: ["message"] });
+  if (!daftar.length) console.log("Belum ada pesan. Jalankan lagi, lalu langsung kirim pesan.");
   for (const { message: m } of daftar) if (m && m.from) console.log(m.from.first_name + ": " + m.from.id);
 }
 

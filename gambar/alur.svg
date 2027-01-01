@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="ESP32-C6 bertanya ke server, server mengambil pesan dari Telegram, memeriksa pengirim dan umurnya, meminta DeepSeek menerjemahkan, lalu perintahnya diserahkan ke ESP32-C6">
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff4dc"/></marker></defs>
+<rect width="1200" height="640" rx="28" fill="#1b2850"/>
+<rect x="420" y="40" width="360" height="470" rx="24" fill="#1f5a58" stroke="#52d3a2" stroke-width="3"/>
+<text x="600" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#52d3a2">Server kita (Apps Script)</text>
+<g fill="#fff4dc"><rect x="40" y="105" width="270" height="130" rx="18"/><rect x="450" y="110" width="300" height="80" rx="16"/><rect x="450" y="210" width="300" height="80" rx="16"/><rect x="450" y="310" width="300" height="80" rx="16"/><rect x="890" y="185" width="270" height="130" rx="18"/><rect x="890" y="365" width="270" height="130" rx="18"/></g>
+<rect x="450" y="410" width="300" height="80" rx="16" fill="#ffb238"/>
+<g text-anchor="middle" fill="#1c2b33">
+<text x="175" y="148" font-size="26" font-weight="700">1. ESP32-C6</text><text x="175" y="182" font-size="20">"ada pesan untukku?"</text><text x="175" y="208" font-size="20">cuma membawa kartu</text>
+<text x="600" y="143" font-size="24" font-weight="700">2. Kartunya cocok?</text><text x="600" y="172" font-size="19">kalau tidak, ditolak</text>
+<text x="600" y="243" font-size="24" font-weight="700">3. Ambil pesan</text><text x="600" y="272" font-size="19">menunggu sampai 20 detik</text>
+<text x="600" y="343" font-size="24" font-weight="700">4. Dari siapa? Kapan?</text><text x="600" y="372" font-size="19">orang lain dan pesan basi dibuang</text>
+<text x="600" y="443" font-size="24" font-weight="700">Token bot, kunci AI</text><text x="600" y="472" font-size="19">tidak pernah keluar ke alat</text>
+<text x="1025" y="228" font-size="26" font-weight="700">Telegram</text><text x="1025" y="262" font-size="20">menyimpan pesan</text><text x="1025" y="288" font-size="20">dari HP kalian</text>
+<text x="1025" y="408" font-size="26" font-weight="700">5. DeepSeek</text><text x="1025" y="442" font-size="20">menerjemahkan</text><text x="1025" y="468" font-size="20">jadi perintah</text>
+</g>
+<g fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"><path d="M314 150H442"/><path d="M758 250H882" marker-start="url(#p)"/><path d="M758 350H820V430H882"/><path d="M1025 499V575H748"/><path d="M452 575H175V243"/></g>
+<rect x="456" y="531" width="288" height="88" rx="18" fill="#52d3a2"/>
+<g text-anchor="middle" fill="#1c2b33"><text x="600" y="567" font-size="23" font-weight="700">6. Disaring server</text><text x="600" y="598" font-size="19">nyala, mati, cek, atau tolak</text></g>
+<g font-size="20" fill="#fff4dc" text-anchor="middle"><text x="290" y="395">relay bergerak dulu,</text><text x="290" y="421">baru membalas</text></g>
+</svg>

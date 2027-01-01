@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kipas-dari-kampus/cara-kerja/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Cara kerjanya - Kipas dari Kampus</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Cara kerjanya";
+        var mkdocs_page_input_path = "cara-kerja.md";
+        var mkdocs_page_url = "/esp32-kipas-dari-kampus/cara-kerja/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kipas dari Kampus
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Cara kerjanya</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#sekali-bertanya-ditunggu-20-detik">Sekali bertanya, ditunggu 20 detik</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dari-siapa-dan-kapan">Dari siapa, dan kapan?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ai-menerjemahkan-alat-yang-menjawab">AI menerjemahkan, alat yang menjawab</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#kenapa-ada-dua-tugas-di-alat">Kenapa ada dua tugas di alat?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#alatnya-tetap-memeriksa">Alatnya tetap memeriksa</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mengubah-aturan-tanpa-upload">Mengubah aturan tanpa upload</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kipas dari Kampus</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Cara kerjanya</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="cara-kerjanya">Cara kerjanya</h1>
+<h2 id="sekali-bertanya-ditunggu-20-detik">Sekali bertanya, ditunggu 20 detik</h2>
+<p>Alat bertanya ke server, lalu server bertanya ke Telegram. Telegram tidak langsung menjawab "kosong", tapi menunggu dulu:</p>
+<pre><code class="language-js">const daftar = telegram(&quot;getUpdates&quot;, {
+  offset: Number(simpan.getProperty(&quot;BERIKUTNYA&quot;) || 0),
+  timeout: LAMA_TUNGGU,   // 20 detik
+  allowed_updates: [&quot;message&quot;],
+});
+</code></pre>
+<p>Ada pesan, langsung diberikan. Kosong, baru bertanya lagi.</p>
+<p><strong>Kenapa tidak bertanya tiap 2 detik saja?</strong> Itu sekitar 43.000 kali sehari, sedangkan akun Gmail biasa dibatasi 20.000 permintaan. Dengan menunggu 20 detik, sekitar 4.300 kali.</p>
+<h2 id="dari-siapa-dan-kapan">Dari siapa, dan kapan?</h2>
+<pre><code class="language-js">if (String(pesan.from.id) !== rahasia(&quot;ID_PEMILIK&quot;)) return false;   // bukan pemiliknya
+return Date.now() / 1000 - pesan.date &lt;= UMUR_PESAN;                 // pesan basi
+</code></pre>
+<p>Baris kedua sering dilupakan. Siang Wi-Fi rumah mati, dan kalian mengirim "nyalakan". Malamnya Wi-Fi hidup lagi, dan kipasnya menyala sendiri. Telegram menyimpan pesan sampai 24 jam, jadi yang lebih tua dari 2 menit dibuang.</p>
+<p>Pesan yang dibuang tidak pernah sampai ke AI, jadi <strong>saldonya tidak terpakai</strong>.</p>
+<h2 id="ai-menerjemahkan-alat-yang-menjawab">AI menerjemahkan, alat yang menjawab</h2>
+<p>Sekarang ada perintah baru: <code>cek</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Kalimat</th>
+<th>Jawaban AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kipasku masih nyala nggak ya?</td>
+<td><code>{"kipas":"cek"}</code></td>
+</tr>
+<tr>
+<td>matiin dong</td>
+<td><code>{"kipas":"mati"}</code></td>
+</tr>
+<tr>
+<td>aku pulang sejam lagi, gerah banget</td>
+<td><code>{"kipas":"nyala","menit":60}</code></td>
+</tr>
+</tbody>
+</table>
+<p>AI tahu kalian sedang bertanya, tapi dia tidak tahu kipasnya menyala atau tidak. Yang tahu cuma alatnya. Jadi balasannya dibuat di <code>jalankan</code>, di <code>src/main.cpp</code>, <strong>setelah</strong> relay bergerak.</p>
+<p>Alatnya mati listrik? Kalian tidak dapat balasan. Itu lebih jujur daripada dijawab "siap", padahal tidak terjadi apa-apa.</p>
+<h2 id="kenapa-ada-dua-tugas-di-alat">Kenapa ada dua tugas di alat?</h2>
+<p>Kalau alat menunggu pesan 20 detik, tombolnya ikut menunggu. Ditekan, diam saja. Jadi pekerjaannya dipisah:</p>
+<table>
+<thead>
+<tr>
+<th>Tugas</th>
+<th>Pekerjaannya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tungguPesan</code></td>
+<td>bertanya ke server dan menunggu</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td>relay, tombol, dan batas waktu</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-cpp">xTaskCreate(tungguPesan, &quot;pesan&quot;, 12288, NULL, 1, NULL);
+</code></pre>
+<p>Yang boleh menggerakkan relay cuma <code>loop</code>. Tugas pertama menitipkan perintahnya lewat antrean (<code>kotakPerintah</code>), lalu menerima balasannya lewat antrean kedua (<code>kotakBalasan</code>). Jadi keduanya tidak pernah berebut relay.</p>
+<h2 id="alatnya-tetap-memeriksa">Alatnya tetap memeriksa</h2>
+<p><code>include/perintah.h</code> sama dengan episode 1 dan 3, ditambah <code>cek</code>. Menit 99999 tetap ditolak di alat, walaupun yang mengirim server sendiri.</p>
+<h2 id="mengubah-aturan-tanpa-upload">Mengubah aturan tanpa upload</h2>
+<p>Aturan untuk AI ada di <code>ATURAN</code>, di server. Setelah mengubahnya: <strong>Deploy</strong>, <strong>Manage deployments</strong>, klik ikon pensil, <strong>Version</strong> pilih <strong>New version</strong>, lalu <strong>Deploy</strong>. Alamatnya tetap sama, jadi alatnya tidak perlu disentuh.</p>
+<p>Jangan memakai <strong>New deployment</strong> untuk ini, karena alamatnya jadi baru.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../langkah/" class="btn btn-neutral float-left" title="Langkah demi langkah"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tantangan/" class="btn btn-neutral float-right" title="Tantangan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kipas-dari-kampus" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../langkah/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tantangan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

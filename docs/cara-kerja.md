@@ -58,7 +58,7 @@ Yang boleh menggerakkan relay cuma `loop`. Tugas pertama menitipkan perintahnya 
 
 ## Alatnya tetap memeriksa
 
-`include/perintah.h` sama dengan episode 1 dan 2, ditambah `cek`. Menit 99999 tetap ditolak di alat, walaupun yang mengirim server sendiri.
+`include/perintah.h` sama dengan episode 1 dan 3, ditambah `cek`. Menit 99999 tetap ditolak di alat, walaupun yang mengirim server sendiri.
 
 ## Mengubah aturan tanpa upload
 

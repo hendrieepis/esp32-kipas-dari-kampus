@@ -13,7 +13,7 @@ Tidak ada siapa-siapa di rumah. Yang menjawab alatnya sendiri, setelah relay-nya
 
 ## Masalahnya: remotenya cuma bisa di rumah
 
-Di [episode 2](https://hendrieepis.github.io/esp32-kunci-di-server/), kuncinya sudah aman di server. Tapi halaman remotenya cuma bisa dibuka dari Wi-Fi rumah. Begitu sampai di kampus, tidak bisa lagi.
+Di [episode 3](https://hendrieepis.github.io/esp32-kunci-di-server/), kuncinya sudah aman di server. Tapi halaman remotenya cuma bisa dibuka dari Wi-Fi rumah. Begitu sampai di kampus, tidak bisa lagi.
 
 ## Cara yang sering dicoba
 
@@ -22,7 +22,7 @@ Di [episode 2](https://hendrieepis.github.io/esp32-kunci-di-server/), kuncinya s
 | Membuka port di router | pintunya terbuka untuk semua orang, dan halaman kita tidak punya password |
 | Membuat aplikasi sendiri | harus belajar membuat aplikasi dulu |
 | Bot Telegram, tokennya di alat | alatnya dibongkar, tokennya ikut terambil |
-| **Bot Telegram, tokennya di server** | alatnya cuma membawa kartu, sama seperti episode 2 |
+| **Bot Telegram, tokennya di server** | alatnya cuma membawa kartu, sama seperti episode 3 |
 
 ## Idenya: alatnya yang keluar menjemput pesan
 
@@ -38,6 +38,6 @@ Telegram dan servernya gratis. Yang berbayar tetap cuma DeepSeek.
 
 !!! note "Kapan tidak perlu?"
 
-    Kipasnya cuma dinyalakan waktu kalian di rumah? Versi [episode 2](https://hendrieepis.github.io/esp32-kunci-di-server/) sudah cukup, dan tidak perlu membuat bot.
+    Kipasnya cuma dinyalakan waktu kalian di rumah? Versi [episode 3](https://hendrieepis.github.io/esp32-kunci-di-server/) sudah cukup, dan tidak perlu membuat bot.
 
 [Mulai dari yang disiapkan](persiapan.md){ .tombol }

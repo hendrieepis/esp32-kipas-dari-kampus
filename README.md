@@ -21,4 +21,4 @@ Baru pertama kali? Ikuti [langkah demi langkah](https://hendrieepis.github.io/es
 
 **Jangan dipakai untuk kompor, pemanas, atau kunci pintu.** AI bisa salah, dan kalian tidak ada di rumah untuk melihatnya.
 
-Video: [episode 3 seri ESP32 + AI](https://youtu.be/3WiCw5jtyzc). Lanjutan dari [esp32-kunci-di-server](https://github.com/hendrieepis/esp32-kunci-di-server). Lisensi: [MIT](LICENSE).
+Video: [episode 4 seri ESP32 + AI](https://youtu.be/Nt9cBWL_gWc). Lanjutan dari [esp32-kunci-di-server](https://github.com/hendrieepis/esp32-kunci-di-server). Lisensi: [MIT](LICENSE).
